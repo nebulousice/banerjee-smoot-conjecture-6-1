@@ -2,7 +2,7 @@
 
 All commands are run from the root of this repository unless a `cd` is shown. The archived outputs were produced on 2026-11-27 on Windows 11 (10.0.26200), under Git Bash (MINGW64). Runtimes are wall-clock times on a shared, heavily loaded machine; expect them to be shorter elsewhere.
 
-Paths written inside the copied files (for example `targets/number-theory-2611a/...` in `cert/NTA-1/README.md`, or the `cwd` lines in the output headers) refer to the private working repository in which they were made. In this repository the same files are under `cert/`, `scripts/` and `lean/`.
+Some paths written inside the copied files (in script comments, in the generated header of `Stages.lean`, and in the `cwd` lines of the output headers) refer to the author's working repository in which they were made. In this repository the same files are under `cert/`, `scripts/` and `lean/`.
 
 ## Versions
 
@@ -15,7 +15,7 @@ Paths written inside the copied files (for example `targets/number-theory-2611a/
 | Lean 4 (through `elan`) | `leanprover/lean4:v4.37.0-rc1` (from `lean/lean-toolchain`) | `lean/` |
 | Mathlib | `8ec7bd8e5f837ab7e335374928e18341c4e9f385` (pinned in `lean/lake-manifest.json`) | `lean/` |
 
-`paper.pdf` (12 pages, revised 2026-11-28 to credit the earlier reports) was compiled from `paper.tex` with Tectonic (`tectonic -X compile paper.tex`): no errors and no undefined references or citations. Any TeX Live or MiKTeX with `amsart`, `amssymb`, `booktabs`, `url` and `hyperref` also works (`latexmk -pdf paper.tex`).
+`paper.pdf` (12 pages, revised 2026-11-28 to credit the earlier reports; abstract, introduction and acknowledgements reworded and the PDF rebuilt on 2026-11-29) was compiled from `paper.tex` with Tectonic (`tectonic -X compile paper.tex`): no errors and no undefined references or citations. Any TeX Live or MiKTeX with `amsart`, `amssymb`, `booktabs`, `url` and `hyperref` also works (`latexmk -pdf paper.tex`).
 
 ## 1. The certificates (the main result)
 

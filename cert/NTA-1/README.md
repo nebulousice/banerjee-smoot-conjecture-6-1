@@ -1,6 +1,6 @@
 # NTA-1 certificate: Banerjee–Smoot Conjecture 6.1 fails at α = 3
 
-Target `number-theory-2611a`, stage 5 (Certify), 2026-11-27. Source: K. Banerjee and N. A. Smoot, [arXiv:2611.09681v1](https://arxiv.org/abs/2611.09681v1), §6, Conjecture 6.1. The statement was re-read in the [HTML v1](https://arxiv.org/html/2611.09681v1) on 2026-11-27.
+Certification report, 2026-11-27. Source: K. Banerjee and N. A. Smoot, [arXiv:2611.09681v1](https://arxiv.org/abs/2611.09681v1), §6, Conjecture 6.1. The statement was re-read in the [HTML v1](https://arxiv.org/html/2611.09681v1) on 2026-11-27.
 
 ## Claim certified
 
@@ -37,7 +37,7 @@ The full integers are in `out/NTA-1.out` and `out/NTA-1_x.out`.
 
 ## Clean run (2026-11-27)
 
-The repo was cloned locally and `dd8b84c97441f4ebcb236aa8fbb87676ea5b88b8` checked out. The cert files are not in that commit, so they were copied in; their sha256 hashes are recorded in each header. The run command was `bash targets/number-theory-2611a/cert/NTA-1/run_all.sh 3`, and the `out/` directory was copied back unchanged.
+The author's working repository was cloned and commit `dd8b84c97441f4ebcb236aa8fbb87676ea5b88b8` checked out. The certificate files are not in that commit, so they were copied in; their sha256 hashes are recorded in each header. The certificates were then run with `run_all.sh 3` from the root of that clone, and the `out/` directory was copied back unchanged.
 
 | Run | Tools | Wall time | Verdict |
 | --- | --- | --- | --- |
@@ -47,14 +47,14 @@ The repo was cloned locally and `dd8b84c97441f4ebcb236aa8fbb87676ea5b88b8` check
 
 The host was shared and heavily loaded, so wall times are inflated. No floating point is used in any decision; the only float is the wall-time printout in `run_all.sh`.
 
-To reproduce, run `bash targets/number-theory-2611a/cert/NTA-1/run_all.sh 3` from the repo root. The argument is the number of extra δ-shifts. It needs python-flint 0.7.x and Node ≥ 18.
+To reproduce, run `bash cert/NTA-1/run_all.sh 3` from the root of this repository. The argument is the number of extra δ-shifts. It needs python-flint 0.7.x and Node ≥ 18.
 
 ## Convention audit (source re-read 2026-11-27, arXiv HTML v1)
 
 - **Definitions.** $P^{[1]}_a$ and $P^{[2]}_a$ are as above, with $a\in\mathbb{Z}$. They are the standard Pochhammer products $(-q;q)_\infty=\prod_{k\ge1}(1+q^k)$ and $(q;q)_\infty=\prod_{k\ge1}(1-q^k)$. Both implementations use exactly these.
 - **Quantifiers.** The source says "Let α∈ℕ and n∈ℕ₀". α = 3 lies in ℕ whether or not ℕ contains 0, and n = 0 lies in ℕ₀.
 - **δ.** The source defines δ only by $24\delta\equiv c-a\pmod{11^\alpha}$, with no normalisation. Every non-negative solution is 54 + 1331t. The least one, 54, gives the strongest statement, and it implies the statements for all the others. Negative solutions give negative arguments, which carry zero coefficients. For the alternative choices t = 1, 2, 3, the n = 0 coefficients are also nonzero mod 121 (table above). No choice of δ among those checked rescues the conjecture.
-- **Modulus.** The source has $11^{\lceil\alpha/2\rceil}$, which is 121 at α = 3. The Gate decoded ⌈ ⌉ from the PDF glyphs, and it agrees with Theorem 1.1's $\lfloor(\alpha+1)/2\rfloor$. Under a floor reading, $11^{\lfloor 3/2\rfloor}=11$, both witnesses would *satisfy* the congruence (both are ≡ 0 mod 11). That is the only reading found under which these witnesses do not refute the statement, and it contradicts the printed ⌈ ⌉ and Theorem 1.1.
+- **Modulus.** The source has $11^{\lceil\alpha/2\rceil}$, which is 121 at α = 3. The ceiling ⌈ ⌉ was decoded from the PDF glyphs during the priority check, and it agrees with Theorem 1.1's $\lfloor(\alpha+1)/2\rfloor$. Under a floor reading, $11^{\lfloor 3/2\rfloor}=11$, both witnesses would *satisfy* the congruence (both are ≡ 0 mod 11). That is the only reading found under which these witnesses do not refute the statement, and it contradicts the printed ⌈ ⌉ and Theorem 1.1.
 - **Residue classes.** 36 ≡ 3 (mod 11), which is allowed in part (1). 40 ≡ 7 (mod 11), which is allowed in part (2), since 7 ∉ {1, 3, 5}.
 
 ## Lean

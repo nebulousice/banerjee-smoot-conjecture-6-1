@@ -32,13 +32,13 @@
 
 \title[Banerjee--Smoot Conjecture 6.1 fails at \(\alpha=3\)]{Conjecture 6.1 of Banerjee and Smoot fails at \(\alpha=3\)}
 \author{Sukhraj Sachdeva}
-\date{2026-11-27; revised 2026-11-28 (credit for earlier reports added). DOI: \href{https://doi.org/10.5281/zenodo.24596332}{10.5281/zenodo.24596332}}
+\date{2026-11-27; revised 2026-11-28 (credit for earlier reports added); wording revised 2026-11-29. DOI: \href{https://doi.org/10.5281/zenodo.24596332}{10.5281/zenodo.24596332}}
 \subjclass[2020]{Primary 11P83; Secondary 05A17, 11F33}
 \keywords{partition congruences, congruence families, eta quotients, powers of \(11\), counterexample, exact computation, Lean}
 
 \begin{document}
 \begin{abstract}
-Banerjee and Smoot conjectured two infinite families of congruences modulo powers of \(11\) for the coefficients of \((-q;q)_\infty^a/(q;q)_\infty\) and \((-q;q)_\infty^a/(q;q)_\infty^5\), for every integer \(a\) in prescribed residue classes modulo \(11\). We show that both parts of the conjecture, as stated, fail at the third level of the families. For \(a=36\) in the first family and \(a=40\) in the second, the coefficient of \(q^{54}\) is divisible by \(11\) but not by \(121\), while the conjecture requires divisibility by \(121\). The two coefficients are computed exactly by two independent programs, and they are checked in the Lean~4 proof assistant for truncated products; the passage from the infinite products to the truncations is a short hand argument. We also report numerical data on where the conjecture holds, and a possible corrected form, which we state only as a heuristic. The same counterexamples were published earlier by others, on GitHub, on 2026-11-25 and 2026-11-26; this note is an independent confirmation and claims no priority.
+Banerjee and Smoot conjectured two infinite families of congruences modulo powers of \(11\) for the coefficients of \((-q;q)_\infty^a/(q;q)_\infty\) and \((-q;q)_\infty^a/(q;q)_\infty^5\), for every integer \(a\) in prescribed residue classes modulo \(11\). We show that both parts of the conjecture, as stated, fail at the third level of the families. For \(a=36\) in the first family and \(a=40\) in the second, the coefficient of \(q^{54}\) is divisible by \(11\) but not by \(121\), while the conjecture requires divisibility by \(121\). This disproves Conjecture~6.1 of Banerjee and Smoot as stated; it does not concern the case \(a=2\) of the second family, which they prove. The two coefficients are computed exactly by two independent programs, and they are checked in the Lean~4 proof assistant for truncated products; the passage from the infinite products to the truncations is a short hand argument. We also report numerical data on where the conjecture holds, and a possible corrected form, which we state only as a heuristic. The same counterexamples were published earlier on GitHub, by AmirMakir on 2026-11-25 and by rpinho on 2026-11-26 (with a Lean~4 proof); this note confirms them independently.
 \end{abstract}
 \maketitle
 
@@ -52,14 +52,14 @@ Banerjee and Smoot prove that the second sequence, for \(a=2\), satisfies an inf
 Congruence families modulo powers of \(11\) have a long history. Atkin proved Ramanujan's conjecture for the partition function modulo powers of \(11\)~\cite{Atkin}, and Gordon treated the coefficients of \((q;q)_\infty^{-k}\)~\cite{Gordon83}. Petta Mestrige studied congruences modulo powers of \(11\) for further eta quotients~\cite{PM}. According to~\cite{BS}, Gordon and Hughes~\cite{GH} speculated that such a family could be attached to a modular curve of genus \(2\); the family proved in~\cite{BS} is attached to the curve \(X_0(22)\), which has genus \(2\).
 
 \subsection*{The result}
-Theorem~\ref{thm:main} shows that both parts of the conjecture fail, as stated, at the level \(\alpha=3\). For \(a=36\) in part~(1) and \(a=40\) in part~(2), the conjecture asserts that \(121\) divides the coefficient of \(q^{54}\). In fact these coefficients are congruent to \(33\) and \(55\) modulo \(121\).
+Theorem~\ref{thm:main} shows that both parts of the conjecture fail, as stated, at the level \(\alpha=3\). For \(a=36\) in part~(1) and \(a=40\) in part~(2), the conjecture asserts that \(121\) divides the coefficient of \(q^{54}\). In fact these coefficients are congruent to \(33\) and \(55\) modulo \(121\). This disproves Conjecture~6.1 of~\cite{BS} as stated.
 
 The same two coefficients are divisible by \(11\). So the instances of the conjecture with \(\alpha=1\) and \(\alpha=2\) at this index hold (Remark~\ref{rem:levels}). Our counterexamples do not concern the case \(a=2\) of part~(2), which Banerjee and Smoot prove.
 
 The conjecture agrees with all our data for allowed \(a\) with \(|a|\le33\): there, levels \(1\) to \(4\) hold for all indices below \(300000\) (Section~\ref{sec:data}). The first failures occur at \(a=36\) and \(a=40\).
 
 \subsection*{Earlier reports}
-These counterexamples were published before this note. The repository AmirMakir/broken-conjectures~\cite{AM} posted the failure of Conjecture~6.1, with the same failing values, on 2026-11-25. The repository rpinho/math-certificates~\cite{RP} posted a disproof with a Lean~4 proof on 2026-11-26, crediting~\cite{AM}. This note was written without knowledge of either: our priority searches of 2026-11-27 did not include a search of GitHub code, and missed both. We claim no priority. What this note adds is an independent confirmation by two exact programs and a Lean kernel check.
+These counterexamples were published before this note. The repository AmirMakir/broken-conjectures~\cite{AM} posted the failure of Conjecture~6.1, with the same failing values, on 2026-11-25. The repository rpinho/math-certificates~\cite{RP} posted a disproof with a Lean~4 proof on 2026-11-26, crediting~\cite{AM}. This note was written without knowledge of either: our priority searches of 2026-11-27 did not include a search of GitHub code, and missed both. What this note adds is an independent confirmation by two exact programs and a Lean kernel check.
 
 \subsection*{What is proved by hand, by computer and in Lean}
 The proof of Theorem~\ref{thm:main} has three kinds of steps.
@@ -327,7 +327,7 @@ The check passed on 2026-11-27. The axioms used by the main theorem are \texttt{
 The file \file{Main.lean} imports only \file{Stages.lean} and parts of Mathlib. The two files, a Lake project that builds them, and build instructions are in the repository.
 
 \section*{Acknowledgements}
-Conjecture~6.1 and the proof of its case \(a=2\) of part~(2)~\cite[Thm.~1.1]{BS} are due to Koustav Banerjee and Nicolas Allen Smoot~\cite{BS}. The question of a congruence family on a curve of genus~\(2\) goes back to B.~Gordon and K.~Hughes~\cite{GH}, as described in~\cite{BS}. The counterexamples were first published by AmirMakir~\cite{AM} and then, with a Lean proof, by rpinho~\cite{RP}.
+Conjecture~6.1 and the proof of its case \(a=2\) of part~(2)~\cite[Thm.~1.1]{BS} are due to Koustav Banerjee and Nicolas Allen Smoot~\cite{BS}. The question of a congruence family on a curve of genus~\(2\) goes back to B.~Gordon and K.~Hughes~\cite{GH}, as described in~\cite{BS}. The counterexamples were first published by AmirMakir~\cite{AM} and then, with a Lean proof, by rpinho~\cite{RP}. The independent confirmation in this note (the hand proof, the two programs and the Lean check) is by the author, with AI assistance as disclosed below.
 
 Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed. So far the result has been checked by two independent exact computations (python-flint and Node.js BigInt) and, for the truncated products, in Lean~4 with Mathlib.
 
